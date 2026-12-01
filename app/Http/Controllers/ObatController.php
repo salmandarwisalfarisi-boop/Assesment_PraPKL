@@ -130,6 +130,10 @@ class ObatController extends Controller
 
     public function destroy(Obat $obat)
     {
+        if ($obat->kunjungan()->exists()) {
+            return back()->with('error', 'Obat tidak bisa dihapus karena sudah dipakai pada data kunjungan.');
+        }
+
         if ($obat->gambar) {
             $filePath = public_path('assets/obat/' . $obat->gambar);
             if (File::exists($filePath)) {

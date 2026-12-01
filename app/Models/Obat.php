@@ -32,4 +32,9 @@ class Obat extends Model
     {
         return $this->hasMany(Kunjungan::class, 'obat_id');
     }
+
+    public function kunjungan(): HasMany
+    {
+        return $this->hasMany(Kunjungan::class, 'obat_id');
+    }
 }

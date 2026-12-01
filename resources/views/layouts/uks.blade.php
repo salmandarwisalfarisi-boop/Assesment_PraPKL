@@ -81,6 +81,17 @@
                 </div>
             @endif
 
+            @if (session('error'))
+                <div class="alert alert-danger">
+                    <span>{{ session('error') }}</span>
+                    <button type="button" class="alert-dismiss-btn" aria-label="Tutup">
+                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            @endif
+
             @yield('content')
         </main>
     </div>
