@@ -13,7 +13,6 @@ class Siswa extends Model
     protected $table = 'siswa';
 
     protected $fillable = [
-        'nis',
         'nama',
         'kelas',
         'jurusan',

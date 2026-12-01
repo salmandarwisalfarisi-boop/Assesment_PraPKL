@@ -17,8 +17,7 @@ class SiswaController extends Controller
             $query->where(function ($q) use ($keyword) {
                 $q->where('nama', 'like', "%{$keyword}%")
                   ->orWhere('kelas', 'like', "%{$keyword}%")
-                  ->orWhere('jurusan', 'like', "%{$keyword}%")
-                  ->orWhere('nis', 'like', "%{$keyword}%");
+                  ->orWhere('jurusan', 'like', "%{$keyword}%");
             });
         }
 
@@ -73,7 +72,6 @@ class SiswaController extends Controller
             'jurusan' => 'nullable|string|max:50',
             'jenis_kelamin' => 'required|in:L,P',
             'no_hp' => ['nullable', 'regex:/^[0-9]+$/', 'max:20'],
-            'nis' => 'nullable|numeric|min_digits:10|max_digits:16',
         ], [
             'nama.required' => 'Nama siswa wajib diisi.',
             'nama.max' => 'Nama siswa maksimal 100 karakter.',
@@ -83,9 +81,6 @@ class SiswaController extends Controller
             'jenis_kelamin.in' => 'Pilihan jenis kelamin tidak valid.',
             'no_hp.regex' => 'No. HP hanya boleh berisi angka.',
             'no_hp.max' => 'No. HP maksimal 20 digit.',
-            'nis.numeric' => 'NIS harus berupa angka.',
-            'nis.min_digits' => 'NIS minimal terdiri dari 10 digit angka.',
-            'nis.max_digits' => 'NIS maksimal 16 digit angka.',
         ]);
     }
 
