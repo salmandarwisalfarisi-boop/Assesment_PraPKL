@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
         ]);
+        $middleware->appendToGroup('web', \App\Http\Middleware\SessionTimeoutMiddleware::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

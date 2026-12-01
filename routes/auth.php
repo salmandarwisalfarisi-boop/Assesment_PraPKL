@@ -15,4 +15,5 @@ Route::middleware('guest')->group(function () {
 // Autentikasi
 Route::middleware('auth')->group(function () {
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+    Route::post('session/heartbeat', [AuthenticatedSessionController::class, 'heartbeat'])->name('session.heartbeat');
 });
