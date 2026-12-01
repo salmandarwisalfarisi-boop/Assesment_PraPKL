@@ -54,7 +54,7 @@
         </ul>
         <div class="sidebar-footer">
             @auth
-            <form method="POST" action="{{ route('logout') }}" class="sidebar-logout-form">
+            <form method="POST" action="{{ route('logout') }}" class="sidebar-logout-form" onsubmit="return confirm('Yakin ingin keluar?');">
                 @csrf
                 <button type="submit" class="sidebar-logout-btn">
                     <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
