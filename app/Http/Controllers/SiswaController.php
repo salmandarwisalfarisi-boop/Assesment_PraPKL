@@ -44,24 +44,7 @@ class SiswaController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'nama' => 'required|string|max:100',
-            'kelas' => 'required|string|max:50',
-            'jurusan' => 'nullable|string|max:50',
-            'jenis_kelamin' => 'required|in:L,P',
-            'no_hp' => 'nullable|string|max:20',
-            'nis' => 'nullable|numeric|min_digits:10|max_digits:16',
-        ], [
-            'nama.required' => 'Nama siswa wajib diisi.',
-            'nama.max' => 'Nama siswa maksimal 100 karakter.',
-            'kelas.required' => 'Kelas wajib diisi.',
-            'kelas.max' => 'Kelas maksimal 50 karakter.',
-            'jenis_kelamin.required' => 'Jenis kelamin wajib dipilih.',
-            'jenis_kelamin.in' => 'Pilihan jenis kelamin tidak valid.',
-            'nis.numeric' => 'NIS harus berupa angka.',
-            'nis.min_digits' => 'NIS minimal terdiri dari 10 digit angka.',
-            'nis.max_digits' => 'NIS maksimal 16 digit angka.',
-        ]);
+        $validated = $this->validateSiswa($request);
 
         Siswa::create($validated);
 
@@ -75,12 +58,21 @@ class SiswaController extends Controller
 
     public function update(Request $request, Siswa $siswa)
     {
-        $validated = $request->validate([
+        $validated = $this->validateSiswa($request);
+
+        $siswa->update($validated);
+
+        return redirect()->route('siswa.index')->with('success', 'Data siswa berhasil diperbarui.');
+    }
+
+    private function validateSiswa(Request $request): array
+    {
+        return $request->validate([
             'nama' => 'required|string|max:100',
             'kelas' => 'required|string|max:50',
             'jurusan' => 'nullable|string|max:50',
             'jenis_kelamin' => 'required|in:L,P',
-            'no_hp' => 'nullable|string|max:20',
+            'no_hp' => ['nullable', 'regex:/^[0-9]+$/', 'max:20'],
             'nis' => 'nullable|numeric|min_digits:10|max_digits:16',
         ], [
             'nama.required' => 'Nama siswa wajib diisi.',
@@ -89,14 +81,12 @@ class SiswaController extends Controller
             'kelas.max' => 'Kelas maksimal 50 karakter.',
             'jenis_kelamin.required' => 'Jenis kelamin wajib dipilih.',
             'jenis_kelamin.in' => 'Pilihan jenis kelamin tidak valid.',
+            'no_hp.regex' => 'No. HP hanya boleh berisi angka.',
+            'no_hp.max' => 'No. HP maksimal 20 digit.',
             'nis.numeric' => 'NIS harus berupa angka.',
             'nis.min_digits' => 'NIS minimal terdiri dari 10 digit angka.',
             'nis.max_digits' => 'NIS maksimal 16 digit angka.',
         ]);
-
-        $siswa->update($validated);
-
-        return redirect()->route('siswa.index')->with('success', 'Data siswa berhasil diperbarui.');
     }
 
     public function destroy(Siswa $siswa)

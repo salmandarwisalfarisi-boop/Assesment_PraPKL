@@ -42,7 +42,7 @@
 
     <div class="form-group">
         <label for="no_hp" class="form-label">No. HP Siswa / Orang Tua </label>
-        <input type="text" id="no_hp" name="no_hp" class="form-control" value="{{ old('no_hp', $siswa->no_hp ?? '') }}" placeholder="Contoh: 08123456789">
+        <input type="text" id="no_hp" name="no_hp" class="form-control" value="{{ old('no_hp', $siswa->no_hp ?? '') }}" inputmode="numeric" pattern="[0-9]*" maxlength="20" oninput="this.value = this.value.replace(/[^0-9]/g, '')" placeholder="Contoh: 08123456789">
         @error('no_hp')
             <div class="form-error">{{ $message }}</div>
         @enderror
